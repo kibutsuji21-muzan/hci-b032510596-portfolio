@@ -15,7 +15,9 @@
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -26,6 +28,56 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <!-- Resume card hover effect (uses the template's accent/surface colors) -->
+  <style>
+    .resume-page #resume .education-item,
+    .resume-page #resume .experience-item,
+    .resume-page #resume .skill-item {
+      background: var(--surface-color);
+      border: 1px solid color-mix(in srgb, var(--accent-color), transparent 78%);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      transition: transform 0.3s ease, border-color 0.3s ease,
+        box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    .resume-page #resume .education-item:hover,
+    .resume-page #resume .experience-item:hover,
+    .resume-page #resume .skill-item:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-color);
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--accent-color), transparent 85%);
+    }
+
+    .resume-page #resume .education-item h4,
+    .resume-page #resume .experience-item h4,
+    .resume-page #resume .skill-item h4 {
+      transition: color 0.3s ease;
+    }
+
+    .resume-page #resume .education-item:hover h4,
+    .resume-page #resume .experience-item:hover h4,
+    .resume-page #resume .skill-item:hover h4 {
+      color: var(--accent-color);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .resume-page #resume .education-item,
+      .resume-page #resume .experience-item,
+      .resume-page #resume .skill-item {
+        transition: none;
+      }
+
+      .resume-page #resume .education-item:hover,
+      .resume-page #resume .experience-item:hover,
+      .resume-page #resume .skill-item:hover {
+        transform: none;
+      }
+    }
+  </style>
+
 
   <!-- =======================================================
   * Template Name: FolioOne
@@ -35,6 +87,7 @@
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
 </head>
+
 
 <body class="resume-page">
 
@@ -46,40 +99,21 @@
       <h1 class="sitename">FolioOne</h1> 
     </a> -->
 
-      <nav id="navmenu" class="navmenu">
+     <nav id="navmenu" class="navmenu">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="resume.html" class="active">Resume</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
-            </ul>
-          </li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="services.html">Projects</a></li>
+          <li><a href="portfolio.html">Achievements</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
       <div class="header-social-links">
-        <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+        <a href="https://www.linkedin.com/in/nur-damia-5682022b7/"><i class="bi bi-linkedin"></i></a>
+        <a href="https://github.com/kibutsuji21-muzan"><i class="bi bi-github"></i></a>
       </div>
 
     </div>
@@ -93,7 +127,7 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Resume</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam</p>
+        <p>Here is my resume, showcasing my academic background, skills, and experiences in Information Technology.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -107,55 +141,103 @@
 
               <div class="resume-content">
                 <article class="education-item">
-                  <h4>Master of Computer Science</h4>
-                  <h5>2019 - 2021</h5>
-                  <p class="institution"><em>Stanford University, California</em></p>
-                  <p>Qui deserunt veniam. Et sed aliquam labore tempore sed quisquam iusto autem sit. Ea vero voluptatum qui ut dignissimos deleniti nerada porti sand markend</p>
+                  <h4>Bachelor of Computer Science (Software Development) with Honours</h4>
+                  <h5>Current - Undergraduate</h5>
+                  <p class="institution"><em>Universiti Teknikal Malaysia Melaka</em></p>
+                  <!-- Academic Achievement -->
+                  <div class="academic-achievement">
+                    <i class="bi bi-award-fill"></i>
+                    <div>
+                      <span>Academic Achievement</span>
+                      <strong>Current CGPA: 3.86 / 4.00</strong>
+                    </div>
+                  </div>
+                  <div class="academic-achievement">
+                    <i class="bi bi-award-fill"></i>
+                    <div>
+                      <span>Academic Achievement</span>
+                      <strong>Awarded Dean's List for 2 semesters</strong>
+                    </div>
+                  </div>
+                  <!-- <p></p> -->
                 </article>
 
                 <article class="education-item">
-                  <h4>Bachelor of Computer Science</h4>
+                  <h4>Diploma in Information Technology (Digital Technology)</h4>
+                  <h5>2022 - 2025</h5>
+                  <p class="institution"><em>Politeknik Mersing Johor</em></p>
+                  <!-- Academic Achievement -->
+                  <div class="academic-achievement">
+                    <i class="bi bi-award-fill"></i>
+                    <div>
+                      <span>Academic Achievement</span>
+                      <strong>Graduated with Honours | CGPA: 3.86 / 4.00</strong>
+                    </div>
+                  </div>
+                  <div class="academic-achievement">
+                    <i class="bi bi-award-fill"></i>
+                    <div>
+                      <span>Academic Achievement</span>
+                      <strong>Awarded Dean's List for 5 semesters</strong>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="education-item">
+                  <h4>Sijil Pelajaran Malaysia (SPM)</h4>
                   <h5>2015 - 2019</h5>
-                  <p class="institution"><em>Massachusetts Institute of Technology</em></p>
-                  <p>Quia nobis sequi est occaecati aut. Repudiandae et iusto quae reiciendis et quis delectus nihil temporibus sapiente</p>
+                  <p class="institution"><em>Sekolah Menengah Kebangsaan Bandar Rinching (SMKBR)</em></p>
+                  <!-- Academic Achievement -->
+                  <div class="academic-achievement">
+                    <i class="bi bi-award-fill"></i>
+                    <div>
+                      <span>SPM Result</span>
+                      <strong>3A 3B+ 1C+</strong>
+                    </div>
+                  </div>
                 </article>
               </div>
             </div><!-- End Education Section -->
 
             <!-- Professional Skills Section -->
-            <div class="resume-item skills-animation" data-aos="fade-up">
+            <!-- <div class="resume-item skills-animation" data-aos="fade-up">
               <h3 class="resume-title">Professional Skills</h3>
 
               <div class="resume-content">
                 <div class="skill-item">
                   <h4>Frontend Development</h4>
                   <div class="progress">
-                    <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0"
+                      aria-valuemax="100"></div>
                   </div>
                 </div>
 
                 <div class="skill-item">
                   <h4>Backend Development</h4>
                   <div class="progress">
-                    <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                    <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0"
+                      aria-valuemax="100"></div>
                   </div>
                 </div>
 
                 <div class="skill-item">
                   <h4>UI/UX Design</h4>
                   <div class="progress">
-                    <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                    <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0"
+                      aria-valuemax="100"></div>
                   </div>
                 </div>
 
                 <div class="skill-item">
                   <h4>Project Management</h4>
                   <div class="progress">
-                    <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                    <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0"
+                      aria-valuemax="100"></div>
                   </div>
                 </div>
               </div>
-            </div><!-- End Professional Skills Section -->
+            </div> -->
+            <!-- End Professional Skills Section -->
           </div>
 
           <div class="col-lg-6">
@@ -165,42 +247,86 @@
 
               <div class="resume-content">
                 <article class="experience-item">
-                  <h4>Senior Software Engineer</h4>
-                  <h5>2021 - Present</h5>
-                  <p class="company"><em>Google, Mountain View, CA</em></p>
-                  <ul>
-                    <li>Lead in the development, implementation, and optimization of web applications using modern technologies</li>
-                    <li>Delegate tasks to the 7 members of the development team and provide counsel on all aspects of the project</li>
-                    <li>Supervise the assessment of all web applications, mobile apps, and software platforms for quality and efficiency</li>
-                    <li>Oversee the efficient use of production project budgets ranging from $2,000 - $25,000</li>
-                  </ul>
+                  <h4>ILSAS - TNB Integrated Learning Solution</h4>
+                  <h5>Jan 2025 - May 2025</h5>
+                  <h4>
+                    <p class="company"><em>IT Intern</em></p>
+                  </h4>
+                  <p>I gained practical IT experience, improved my troubleshooting skills, and developed my teamwork and
+                    communication skills during my internship at ILSAS.</p>
                 </article>
 
                 <article class="experience-item">
-                  <h4>Software Engineer</h4>
-                  <h5>2019 - 2021</h5>
-                  <p class="company"><em>Microsoft, Redmond, WA</em></p>
-                  <ul>
-                    <li>Developed numerous marketing programs (logos, brochures, infographics, presentations, and advertisements)</li>
-                    <li>Managed up to 5 projects or tasks at a given time while under pressure</li>
-                    <li>Recommended and consulted with clients on the most appropriate software platforms</li>
-                    <li>Created 4+ design presentations and proposals a month for clients and account managers</li>
-                  </ul>
-                </article>
-
-                <article class="experience-item">
-                  <h4>Junior Software Developer</h4>
-                  <h5>2017 - 2019</h5>
-                  <p class="company"><em>Apple Inc., Cupertino, CA</em></p>
-                  <ul>
-                    <li>Implemented responsive websites and web applications using modern JavaScript frameworks</li>
-                    <li>Collaborated with senior developers to maintain and optimize existing applications</li>
-                    <li>Participated in code reviews and contributed to team documentation efforts</li>
-                    <li>Assisted in the development of RESTful APIs and microservices</li>
-                  </ul>
+                  <h4>Western Street Semenyih</h4>
+                  <h5>2025</h5>
+                  <h4>
+                    <p class="company"><em>Cashier &amp; Waitress</em></p>
+                  </h4>
+                  <p>Apart from my cashier and waitress duties, I also applied my IT and design skills by creating
+                    promotional posters and assisting with other digital-related tasks.</p>
                 </article>
               </div>
             </div><!-- End Experience Section -->
+
+
+            <!-- Professional Certifications Section -->
+            <div class="resume-item" data-aos="fade-up" data-aos-delay="100">
+              <h3 class="resume-title">Professional Certifications</h3>
+
+              <div class="resume-content">
+
+                <!-- Certificate 1 -->
+                <article class="experience-item certificate-item">
+                  <div class="certificate-text">
+                    <h4>AWS Flash - Introduction to Responsible AI</h4>
+                    <h5>2024</h5>
+                    <p class="company"><em>Amazon Web Services</em></p>
+                    <p>
+                      Completed a course introducing the principles and concepts
+                      of responsible artificial intelligence.
+                    </p>
+                  </div>
+
+                  <img src="assets/img/resume/resume-3.jpeg" class="certificate-image"
+                    alt="AWS Responsible AI Certificate" onclick="openImage(this)">
+                </article>
+
+                <!-- Certificate 2 -->
+                <article class="experience-item certificate-item">
+                  <div class="certificate-text">
+                    <h4>CompTIA A+</h4>
+                    <h5>2024</h5>
+                    <p class="company"><em>CompTIA</em></p>
+                    <p>
+                      Gained knowledge of computer hardware, operating systems,
+                      and basic IT troubleshooting.
+                    </p>
+                  </div>
+
+                  <img src="assets/img/resume/resume-2.jpeg" class="certificate-image" alt="CompTIA A+ Certificate"
+                    onclick="openImage(this)">
+                </article>
+
+                <!-- Certificate 3 -->
+                <article class="experience-item certificate-item">
+                  <div class="certificate-text">
+                    <h4>PHP Programming Fundamentals Course</h4>
+                    <h5>2023</h5>
+                    <p class="company"><em>PHP Programming</em></p>
+                    <p>
+                      Learned the fundamentals of PHP programming and
+                      basic server-side development.
+                    </p>
+                  </div>
+
+                  <img src="assets/img/resume/resume-1.jpeg" class="certificate-image" alt="PHP Programming Certificate"
+                    onclick="openImage(this)">
+                </article>
+
+              </div>
+            </div>
+            <!-- End Professional Certifications Section -->
+
           </div>
         </div>
 
@@ -208,33 +334,207 @@
 
     </section><!-- /Resume Section -->
 
+    <!-- Skills Section -->
+    <section id="skills" class="skills section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Skills</h2>
+        <p>I have developed technical and creative skills in software development, web design, and UI/UX design. I enjoy
+          learning new technologies and applying my knowledge to create useful and user-friendly digital solutions.</p>
+      </div>
+      <!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row g-4 skills-animation">
+
+
+          <!-- Skills Section -->
+          <div class="row gy-4">
+
+            <!-- HTML -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up">
+              <div class="skill-box">
+                <h3><i class="bi bi-filetype-html"></i> HTML</h3>
+                <span class="text-end d-block">90%</span>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CSS -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+              <div class="skill-box">
+                <h3><i class="bi bi-filetype-css"></i> CSS</h3>
+                <span class="text-end d-block">90%</span>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+              <div class="skill-box">
+                <h3><i class="bi bi-filetype-js"></i> JavaScript</h3>
+                <span class="text-end d-block">80%</span>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PHP -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+              <div class="skill-box">
+                <h3><i class="bi bi-filetype-php"></i> PHP</h3>
+                <span class="text-end d-block">80%</span>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Java -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up">
+              <div class="skill-box">
+                <h3><i class="bi bi-filetype-java"></i> Java</h3>
+                <span class="text-end d-block">75%</span>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Android Studio -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+              <div class="skill-box">
+                <h3><i class="bi bi-android2"></i> Android Studio</h3>
+                <span class="text-end d-block">75%</span>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Firebase -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+              <div class="skill-box">
+                <h3><i class="bi bi-fire"></i> Firebase</h3>
+                <span class="text-end d-block">70%</span>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MySQL -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+              <div class="skill-box">
+                <h3><i class="bi bi-database"></i> MySQL</h3>
+                <span class="text-end d-block">80%</span>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- UI/UX Design -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up">
+              <div class="skill-box">
+                <h3><i class="bi bi-palette"></i> UI/UX Design</h3>
+                <span class="text-end d-block">85%</span>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GitHub -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+              <div class="skill-box">
+                <h3><i class="bi bi-github"></i> GitHub</h3>
+                <span class="text-end d-block">80%</span>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bootstrap -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+              <div class="skill-box">
+                <h3><i class="bi bi-bootstrap"></i> Bootstrap</h3>
+                <span class="text-end d-block">85%</span>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photoshop -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+              <div class="skill-box">
+                <h3><i class="bi bi-image"></i> Photoshop</h3>
+                <span class="text-end d-block">55%</span>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- End Skills Section -->
+
+
+        </div>
+
+      </div>
+
+    </section>
+    <!-- /Skills Section -->
+
   </main>
 
   <footer id="footer" class="footer">
 
     <div class="container">
       <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">FolioOne</strong> <span>All Rights Reserved<br></span></p>
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">FolioOne</strong> <span>All Rights Reserved<br></span>
+        </p>
       </div>
       <div class="social-links d-flex justify-content-center">
-        <a href=""><i class="bi bi-twitter-x"></i></a>
-        <a href=""><i class="bi bi-facebook"></i></a>
-        <a href=""><i class="bi bi-instagram"></i></a>
-        <a href=""><i class="bi bi-linkedin"></i></a>
+       <a href="https://www.linkedin.com/in/nur-damia-5682022b7/"><i class="bi bi-linkedin"></i></a>
+        <a href="https://github.com/kibutsuji21-muzan"><i class="bi bi-github"></i></a>
       </div>
-      <div class="credits">
+       <div class="credits">
         <!-- All the links in the footer should remain intact. -->
         <!-- You can delete the links only if you've purchased the pro version. -->
         <!-- Licensing information: https://bootstrapmade.com/license/ -->
         <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> & <a href="https://foliopage.com">FolioPage</a>
+        <p></p>Designed by Nur Damia Kamaruddin</p>
       </div>
     </div>
 
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
 
   <!-- Preloader -->
   <div id="preloader"></div>
@@ -252,7 +552,28 @@
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
 
   <!-- Main JS File -->
+
   <script src="assets/js/main.js"></script>
+
+  <!-- Certificate Image Popup -->
+  <div id="imageModal" class="image-modal" onclick="closeImage()">
+    <span class="close-image">&times;</span>
+    <img id="modalImage" class="modal-content" alt="Certificate image" onclick="event.stopPropagation()">
+  </div>
+
+  <script>
+    function openImage(img) {
+      const modal = document.getElementById("imageModal");
+      const modalImage = document.getElementById("modalImage");
+
+      modalImage.src = img.src;
+      modal.style.display = "flex";
+    }
+
+    function closeImage() {
+      document.getElementById("imageModal").style.display = "none";
+    }
+  </script>
 
 </body>
 

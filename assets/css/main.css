@@ -1536,6 +1536,231 @@ section,
   }
 }
 
+/* Resume hover cards */
+#resume .resume-hover-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(37, 169, 224, 0.35);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 20px;
+
+  transition: all 0.35s ease;
+}
+
+/*  hover effect  */
+.resume .resume-hover-card {
+  background-color: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 85%);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Hover effect */
+.resume .resume-hover-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-color);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+/* Heading hover */
+.resume .resume-hover-card h4 {
+  transition: color 0.3s ease-in-out;
+}
+
+.resume .resume-hover-card:hover h4 {
+  color: var(--accent-color);
+}
+
+/* Academic Achievement Box */
+.academic-achievement {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  margin: 18px 0;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 65%);
+  border-radius: 12px;
+  background: var(--surface-color);
+  transition: all 0.3s ease;
+}
+
+.academic-achievement i {
+  font-size: 28px;
+  color: var(--accent-color);
+}
+
+.academic-achievement div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.academic-achievement span {
+  font-size: 13px;
+  color: var(--default-color);
+  opacity: 0.7;
+}
+
+.academic-achievement strong {
+  font-size: 16px;
+  color: var(--heading-color);
+}
+
+.academic-achievement:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-color);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent-color), transparent 85%);
+}
+
+
+/* Certificate layout */
+.certificate-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.certificate-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Certificate image */
+.certificate-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--accent-color);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.certificate-image:hover {
+  transform: scale(1.08);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Mobile responsive */
+@media (max-width: 576px) {
+  .certificate-item {
+    gap: 12px;
+  }
+
+  .certificate-image {
+    width: 75px;
+    height: 75px;
+  }
+}
+
+/* Certificate Image Popup */
+.image-modal {
+  display: none;
+  position: fixed;
+  z-index: 99999;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.close-image {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+.skill-box h3 i {
+  color: var(--accent-color);
+  margin-right: 8px;
+  font-size: 20px;
+  vertical-align: middle;
+}
+
+
+/* Skills hover effect */
+.skill-box {
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 80%);
+  border-radius: 12px;
+  padding: 22px;
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+/* Hover card */
+.skill-box:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent-color);
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent-color), transparent 80%);
+}
+
+/* Skill title */
+.skill-box h3 {
+  transition: color 0.3s ease;
+}
+
+/* Icon */
+.skill-box h3 i {
+  color: var(--accent-color);
+  margin-right: 8px;
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+/* Title hover */
+.skill-box:hover h3 {
+  color: var(--accent-color);
+}
+
+/* Icon hover */
+.skill-box:hover h3 i {
+  transform: scale(1.2);
+}
+
+/* Progress bar hover */
+.skill-box .progress {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.skill-box .progress-bar {
+  transition: filter 0.3s ease;
+}
+
+.skill-box:hover .progress-bar {
+  filter: brightness(1.15);
+}
+
+/* Reduce motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .skill-box,
+  .skill-box h3,
+  .skill-box h3 i,
+  .skill-box .progress-bar {
+    transition: none;
+  }
+
+  .skill-box:hover {
+    transform: none;
+  }
+}
+
+
 /*--------------------------------------------------------------
 # Services Section
 --------------------------------------------------------------*/
@@ -2852,4 +3077,165 @@ section,
 --------------------------------------------------------------*/
 .starter-section {
   /* Add your styles here */
+}
+
+
+/* =========================================
+   DARK TEAL THEME - ALL PORTFOLIO PAGES
+   Add this at the bottom of main.css
+========================================= */
+
+:root {
+  --background-color: #0B171B;
+  --default-color: #D6E2E5;
+  --heading-color: #F1F8F9;
+  --accent-color: #20B8B0;
+  --surface-color: #12252B;
+  --contrast-color: #FFFFFF;
+}
+
+/* Main page background */
+body {
+  background-color: var(--background-color);
+  color: var(--default-color);
+}
+
+/* Section headings */
+.section-title h2 {
+  color: var(--heading-color);
+}
+
+.section-title p {
+  color: var(--default-color);
+}
+
+/* Links */
+a {
+  color: var(--accent-color);
+}
+
+a:hover {
+  color: #65D8D1;
+}
+
+/* Buttons */
+.btn,
+button,
+.btn-primary {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #071719;
+}
+
+.btn:hover,
+button:hover,
+.btn-primary:hover {
+  background-color: #65D8D1;
+  border-color: #65D8D1;
+  color: #071719;
+}
+
+/* Cards and content boxes */
+.service-item,
+.skill-box,
+.resume-content,
+.education-item,
+.experience-item,
+.portfolio-item {
+  background-color: var(--surface-color);
+  border-color: rgba(32, 184, 176, 0.25);
+}
+
+/* Icons */
+.service-icon i,
+.skill-box i {
+  color: var(--accent-color);
+}
+
+/* Progress bars */
+.progress-bar {
+  background-color: var(--accent-color);
+}
+
+/* =========================================
+   HEADER - Keep original FolioOne layout
+========================================= */
+
+#header {
+  background-color: #10252A !important;
+  border-bottom: 1px solid rgba(32, 184, 176, 0.15);
+}
+
+#header .navmenu a {
+  color: #D6E2E5;
+}
+
+#header .navmenu a:hover,
+#header .navmenu a.active {
+  color: var(--accent-color);
+}
+
+#header .header-social-links a {
+  color: var(--accent-color);
+}
+
+#header .header-social-links a:hover {
+  color: #65D8D1;
+}
+
+/* =========================================
+   FOOTER - Keep original FolioOne layout
+========================================= */
+
+#footer {
+  background-color: #10252A !important;
+  color: var(--default-color);
+  border-top: 1px solid rgba(32, 184, 176, 0.15);
+}
+
+#footer .social-links a {
+  color: var(--accent-color);
+}
+
+#footer .social-links a:hover {
+  color: #65D8D1;
+}
+
+/* Scroll to top button */
+.scroll-top {
+  background-color: var(--accent-color);
+  color: #071719;
+}
+
+.scroll-top:hover {
+  background-color: #65D8D1;
+  color: #071719;
+}
+
+/* Remove unwanted green background behind project cards */
+.portfolio .portfolio-container,
+.portfolio .portfolio-content,
+.portfolio .portfolio-item,
+.services .container,
+.services .row {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Keep individual cards in dark teal */
+.portfolio .portfolio-wrap,
+.services .service-item {
+  background: var(--surface-color) !important;
+  border-radius: 12px;
+}
+
+/* Remove unwanted background from resume section */
+.resume .resume-content {
+  background: transparent !important;
+}
+
+.portfolio section,
+.portfolio .container,
+.portfolio .row {
+  background-color: transparent !important;
 }
